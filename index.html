@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JM Cafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">&#9749; JM Cafe</a>
+  <ul class="nav-links">
+    <li><a href="#" data-page="home"        onclick="showPage('home');        return false;">Home</a></li>
+    <li><a href="#" data-page="menu"        onclick="showPage('menu');        return false;">Menu</a></li>
+    <li><a href="#" data-page="chefs"       onclick="showPage('chefs');       return false;">Chefs</a></li>
+    <li><a href="#" data-page="reservation" onclick="showPage('reservation'); return false;">Reservation</a></li>
+  </ul>
+  <a class="btn-admin" href="admin.html">Admin Panel</a>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page">
+
+  <div class="hero">
+    <div style="font-size:52px;margin-bottom:1rem">&#9749;</div>
+    <h1>JM Cafe</h1>
+    <p>The Best Experience — since 1990. Where every cup tells a story and every meal is a memory.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#" onclick="showPage('reservation'); return false;">Book a Table</a>
+      <a class="btn-outline"  href="#" onclick="showPage('menu');        return false;">View Menu</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">We Leave a Delicious Memory For You</h2>
+    <div class="divider"></div>
+    <div class="grid-4">
+      <div class="card"><div class="icon">&#129750;</div><h3>Premium Ingredients</h3><p>Sourced from the finest farms across India and abroad.</p></div>
+      <div class="card"><div class="icon">&#128104;&#8205;&#127859;</div><h3>Expert Chefs</h3><p>Our culinary team brings decades of combined experience.</p></div>
+      <div class="card"><div class="icon">&#128197;</div><h3>Easy Reservations</h3><p>Book your table online in seconds, any time of day.</p></div>
+      <div class="card"><div class="icon">&#9889;</div><h3>Fast Service</h3><p>Real-time table management means zero wait times.</p></div>
+    </div>
+  </div>
+
+  <!-- CHECK STATUS -->
+  <div class="status-strip">
+    <p class="section-label" style="color:#922B21">Check Status</p>
+    <h2>Check Your Reservation</h2>
+    <div class="status-form">
+      <input type="email" id="check-email" placeholder="Enter your email address" />
+      <button class="btn-primary" id="check-btn">Check Status</button>
+    </div>
+    <div id="check-result"></div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ===== MENU PAGE ===== -->
+<div id="page-menu" class="page">
+  <div class="section">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our Menu</h2>
+    <div class="divider"></div>
+    <div id="menu-container"></div>
+  </div>
+</div>
+
+<!-- ===== CHEFS PAGE ===== -->
+<div id="page-chefs" class="page">
+  <div class="section">
+    <p class="section-label">Our Team</p>
+    <h2 class="section-title">Meet the Chefs</h2>
+    <div class="divider"></div>
+    <p style="text-align:center;color:#6B6B6B;font-size:15px;font-style:italic;margin-bottom:3rem">We offer the best ingredients for you</p>
+    <div class="grid-3" id="chefs-container"></div>
+  </div>
+</div>
+
+<!-- ===== RESERVATION PAGE ===== -->
+<div id="page-reservation" class="page">
+  <div class="form-section">
+    <p class="section-label">— Contact Us</p>
+    <h2 class="section-title">Reserve Your Table</h2>
+    <div style="width:60px;height:3px;background:#C0392B;margin:.75rem auto 3rem;border-radius:2px"></div>
+    <div class="form-card">
+      <div id="res-alert" class="alert" style="display:none"></div>
+      <form id="reservation-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="r-name" placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="r-email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="text" id="r-phone" placeholder="10-digit number" />
+          </div>
+          <div class="form-group">
+            <label>Number of Guests *</label>
+            <input type="number" id="r-seats" min="1" max="20" placeholder="2" />
+          </div>
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="r-date" />
+          </div>
+          <div class="form-group">
+            <label>Time *</label>
+            <input type="time" id="r-time" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea id="r-message" placeholder="Any special requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Book Reservation</button>
+      </form>
+    </div>
+  </div>
+  <div class="contact-strip">
+    <h3>Or Just Walk In</h3>
+    <p>&#128222; 080-590-0590 &nbsp;|&nbsp; &#9993; jmcafe@gmail.com &nbsp;|&nbsp; Kunigal Road, Maraluru, Tumakuru</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-title">JM Cafe</p>
+  <p>Kunigal Road, Maraluru, Tumakuru &mdash; Since 1990</p>
+  <p style="margin-top:1rem;font-size:12px;color:#555">&copy; 2024 JM Cafe. All rights reserved.</p>
+</footer>
+
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
